@@ -45,14 +45,18 @@ export type Service = {
 };
 
 export const siteConfig = {
-  companyName: 'TDG Construction',
+  companyName: 'TD General Construction',
   tagline: 'Building Tomorrow, Today.',
   experienceYears: '20+',
 
   contact: {
-    phone: '617-0384',
+    phone: '+592 617-0384',
     phoneTel: '+5926170384',
     email: 'tariqangus@gmail.com',
+    whatsappUrl:
+      "https://wa.me/5926809650?text=Hello,%20I'm%20interested%20in%20getting%20a%20construction%20quote.",
+    /** Contact form submissions are emailed here */
+    notificationEmail: 'tariqangus@gmail.com',
     address: {
       line1: 'Lot 40 C Field Sophia',
       line2: 'Turkeyen, Georgetown, Guyana',
@@ -64,7 +68,7 @@ export const siteConfig = {
     headline: 'Building Tomorrow,',
     headlineAccent: 'Today.',
     description:
-      'From foundation to roof, TDG Construction delivers reliable building, electrical, and civil work across Guyana. Over two decades of experience — and a name people know and trust.',
+      'From foundation to roof, TD General Construction delivers reliable building, electrical, and civil work across Guyana. Over two decades of experience — and a name people know and trust.',
   },
 
   stats: [
@@ -237,7 +241,7 @@ export const siteConfig = {
   about: {
     headline: 'Honest Work. Lasting Results.',
     paragraphs: [
-      'TDG Construction is a Guyana-based company with over 20 years of experience in the building trade. From our base in Turkeyen, we take on projects of all sizes — homes, commercial buildings, roads, bridges, and electrical work.',
+      'TD General Construction is a Guyana-based company with over 20 years of experience in the building trade. From our base in Turkeyen, we take on projects of all sizes — homes, commercial buildings, roads, bridges, and electrical work.',
       'We are known locally for showing up, communicating straight, and doing the job properly. No shortcuts, no empty promises — just solid construction and a team that stands behind its work.',
     ],
     highlights: [
