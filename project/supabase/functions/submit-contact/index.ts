@@ -7,7 +7,7 @@ const corsHeaders = {
 
 const NOTIFY_EMAIL = Deno.env.get('CONTACT_NOTIFY_EMAIL') ?? 'mushtakduncan21@gmail.com';
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
-const RESEND_FROM = Deno.env.get('RESEND_FROM') ?? 'TD General Construction <onboarding@resend.dev>';
+const RESEND_FROM = Deno.env.get('RESEND_FROM') ?? 'TD General Construction <info@tdgeneralconstruction.com>';
 
 type ContactPayload = {
   name?: string;
@@ -49,7 +49,7 @@ async function sendNotificationEmail(payload: Required<ContactPayload>): Promise
     },
     body: JSON.stringify({
       from: RESEND_FROM,
-      to: [NOTIFY_EMAIL],
+      to: ['mushtakduncan21@gmail.com', 'tariqangus@gmail.com'],
       reply_to: payload.email,
       subject: `New quote request from ${payload.name}`,
       html,
