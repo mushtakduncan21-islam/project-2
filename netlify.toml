@@ -1,0 +1,13 @@
+# Publishes the static TDGC site (Tariq Duncan General Construction).
+# If Netlify still shows the old React app, open Site configuration → Build & deploy
+# and set Base directory to blank (repo root), not "project".
+
+[build]
+  publish = "static-site"
+  command = ""
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
