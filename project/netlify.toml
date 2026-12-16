@@ -1,0 +1,6 @@
+# Netlify often uses Base directory = "project". This file makes production
+# serve the static Tariq Duncan General Construction site from ../static-site.
+
+[build]
+  command = "rm -rf dist && mkdir -p dist && cp -r ../static-site/. dist/"
+  publish = "dist"
