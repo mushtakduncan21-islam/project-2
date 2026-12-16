@@ -2,5 +2,5 @@
 # serve the static Tariq Duncan General Construction site from ../static-site.
 
 [build]
-  command = "rm -rf dist && mkdir -p dist && cp -r ../static-site/. dist/"
+  command = "node scripts/netlify-deploy-static.mjs"
   publish = "dist"
