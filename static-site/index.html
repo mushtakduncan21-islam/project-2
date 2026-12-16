@@ -101,12 +101,21 @@ section.s{padding:64px 0}section.s.alt{background:var(--sand)}
 <style>
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .gal figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sand)}
+.gal .gal-open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;text-align:left}
+.gal .gal-open:hover img{opacity:.92}
+.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sand);transition:opacity .2s}
 .gal figcaption{padding:10px 14px;font-size:.88rem;color:var(--mut)}
+.lightbox{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(17,35,23,.88)}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(1100px,100%);max-height:calc(100vh - 120px);object-fit:contain;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.lightbox-cap{color:#fff;text-align:center;margin-top:14px;font-size:.95rem;max-width:640px;line-height:1.4}
+.lightbox-inner{max-width:100%;display:flex;flex-direction:column;align-items:center}
+.lightbox-close{position:absolute;top:16px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;font-weight:700}
+.lightbox-backdrop{position:absolute;inset:0;border:0;background:transparent;cursor:zoom-out}
 </style>
 <section class="s" id="gallery" hidden><div class="wrap">
 <h2>Recent work</h2>
-<p class="lead">Photos from our completed and ongoing projects.</p>
+<p class="lead">Photos from our completed and ongoing projects. Click any photo to see it larger.</p>
 <div class="gal" id="galgrid"></div>
 </div></section>
 
@@ -175,6 +184,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </style>
 <footer><div class="wrap"><div>© 2026 Tariq Duncan General Construction. All rights reserved.</div><div>Lot 40 C, Field Sophia South, Turkeyen, Georgetown · 617-0384 · 680-9650</div></div></footer>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged project photo" hidden>
+  <button type="button" class="lightbox-backdrop" id="lightbox-backdrop" aria-label="Close"></button>
+  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+  <div class="lightbox-inner">
+    <img id="lightbox-img" src="" alt="">
+    <p class="lightbox-cap" id="lightbox-cap"></p>
+  </div>
+</div>
+
 <script>
 (function(){
   function msg(){
@@ -202,9 +220,31 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     {src:"images/road-housing.jpg", caption:"Concrete road in a housing scheme"},
     {src:"images/excavation.jpg", caption:"Excavation and levelling for road works"},
   ];
+  var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lightbox-img'),lbCap=document.getElementById('lightbox-cap');
+  function openLightbox(src,caption){
+    lbImg.src=src;lbImg.alt=caption;lbCap.textContent=caption;
+    lb.hidden=false;lb.classList.add('open');document.body.style.overflow='hidden';
+    document.getElementById('lightbox-close').focus();
+  }
+  function closeLightbox(){
+    lb.classList.remove('open');lb.hidden=true;document.body.style.overflow='';
+    lbImg.src='';
+  }
+  document.getElementById('lightbox-close').addEventListener('click',closeLightbox);
+  document.getElementById('lightbox-backdrop').addEventListener('click',closeLightbox);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))closeLightbox();});
+
   if(PHOTOS.length){
     var g=document.getElementById('galgrid');
-    PHOTOS.forEach(function(p){var f=document.createElement('figure'),i=document.createElement('img'),c=document.createElement('figcaption');i.src=p.src;i.alt=p.caption;i.loading='lazy';c.textContent=p.caption;f.appendChild(i);f.appendChild(c);g.appendChild(f);});
+    PHOTOS.forEach(function(p){
+      var f=document.createElement('figure'),btn=document.createElement('button'),i=document.createElement('img'),c=document.createElement('figcaption');
+      btn.type='button';btn.className='gal-open';btn.setAttribute('aria-label','View larger: '+p.caption);
+      i.src=p.src;i.alt=p.caption;i.loading='lazy';
+      c.textContent=p.caption;
+      btn.appendChild(i);
+      btn.addEventListener('click',function(){openLightbox(p.src,p.caption);});
+      f.appendChild(btn);f.appendChild(c);g.appendChild(f);
+    });
     document.getElementById('gallery').hidden=false;document.getElementById('navgal').hidden=false;
   }
 })();
